@@ -1,10 +1,13 @@
 ---
-- hosts: all
+- name: Testing andrewrothstein.certstrap
+  hosts: all
   roles:
-  - role: '{{ playbook_dir }}'
+    - role: '{{ playbook_dir }}'
   tasks:
-  - command: /usr/local/bin/certstrap --version
-    register: certstrap_test_output
-  - name: certstrap --version
-    debug:
-      msg: '{{ certstrap_test_output.stdout }}'
+    - name: Executing 'certstrap --version'
+      ansible.builtin.command: certstrap --version
+      changed_when: false
+      register: certstrap_test_output
+    - name: Ouput of 'certstrap --version'
+      ansible.builtin.debug:
+        msg: '{{ certstrap_test_output.stdout }}'
